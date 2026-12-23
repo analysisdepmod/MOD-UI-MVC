@@ -1,0 +1,15 @@
+@* ملفات المكتبة ثم ملفات النظام. يُستخدم في القوالب الجاهزة، ويمكن استدعاؤه من قالب خاص. *@
+@model ModShell?
+@inject IOptions<ModUiOptions> Ui
+@{ var o = Ui.Value; var title = ViewData["Title"] as string; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@(string.IsNullOrEmpty(title) ? o.SystemName : o.SystemName.Length == 0 ? title : title + " — " + o.SystemName)</title>
+@if (o.Favicon != null) {<link rel="icon" href="@ModAssets.Resolve(Context, o.Favicon)">}
+@if (o.AllowDarkMode && ModAssets.Theme(Context, o) == "system") {<script src="@ModAssets.Url(Context, "mod-theme.js")"></script>}
+<link rel="stylesheet" href="@ModAssets.Url(Context, "mod-ui.css")">
+<link rel="stylesheet" href="@ModAssets.Url(Context, "mod-ui-mvc.css")">
+@foreach (var css in o.Styles) {<link rel="stylesheet" href="@ModAssets.Own(Context, css)">}
+@ModClientConfig.Render(Context, Model)
+<script src="@ModAssets.Url(Context, "mod-ui.js")" defer></script>
+@foreach (var js in o.Scripts) {<script src="@ModAssets.Own(Context, js)" defer></script>}

@@ -1,0 +1,94 @@
+/* MOD-UI MVC — ما تحتاجه مكونات Razor فوق mod-ui.css. تصميم المكونات المشتركة يُعدَّل في مكتبة MOD-UI لا هنا. */
+[hidden] { display: none !important; }
+main { flex: 1; }
+main:focus { outline: none; }
+/* لون العنصر المفعّل في القائمة (أنظمة React تضبطه من إعدادات المظهر) */
+:root { --rail-active: #24594a; }
+:root[data-theme="dark"] { --rail-active: #1f4c3f; }
+
+/* ── الهيكل ── */
+.rail-count { font-style: normal; }
+.rail-count-dot { display: none; } .collapsed .rail-count-dot { display: block; }
+.omnibox { font-size: 13px; text-align: start; }
+.when-collapsed, .when-narrow, .collapsed .when-open { display: none; } .collapsed .when-collapsed { display: inline; }
+.when-dark, :root[data-theme="dark"] .when-light { display: none; } :root[data-theme="dark"] .when-dark { display: inline; }
+.avatar { position: relative; overflow: hidden; } .avatar > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.menu-head { padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+.notes-head { padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+.note-item { align-items: flex-start; } .note-item.read { opacity: .6; } .note-item .tag { width: 6px; padding: 0; height: 32px; flex: none; } .note-item b, .note-item small { display: block; } .note-item b { font-weight: 500; font-size: 12px; } .note-item small { color: var(--muted); font-size: 11px; }
+.help-links { gap: 14px; border-top: 1px solid var(--rule); padding-top: 12px; }
+
+/* ── القوائم والمنتقي ── */
+.menu { position: relative; display: inline-block; } .menu form, .popover form, .inline-form { margin: 0; } .inline-form { display: inline-flex; }
+.popover.floating { position: fixed; z-index: 95; min-width: 0; inset: auto; }
+.menu-item.danger, .menu-item.danger svg { color: var(--danger); }
+.picker .input { padding-inline-end: 30px; }
+.pick-clear { position: absolute; inset-inline-end: 6px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; border: 0; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+.pick-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 10px; padding: 7px 12px; cursor: pointer; text-align: start; width: 100%; border: 0; background: none; align-items: start; }
+.pick-row.no-code { grid-template-columns: minmax(0, 1fr) auto; }
+.pick-row.hl, .pick-row:hover { background: var(--accent-soft); }
+.pick-row .code { color: var(--accent); padding-top: 2px; } .pick-row b { font-weight: 500; font-size: 13px; } .pick-row small { display: block; color: var(--muted); font-size: 11.5px; }
+.pick-row.off b { color: var(--muted); text-decoration: line-through; }
+
+/* ── الحقول والأخطاء (ومنها أخطاء asp-validation) ── */
+.field > .lbl { font-size: 12px; color: var(--ink-2); font-weight: 500; }
+.field .error, .field-validation-error { font-size: 11.5px; color: var(--danger); }
+.input-validation-error { border-color: var(--danger) !important; }
+.form-error, .validation-summary-errors { white-space: pre-line; display: flex; gap: 8px; padding: 9px 12px; margin-bottom: 14px; font-size: 13px; color: var(--danger); background: var(--danger-soft); border: 1px solid color-mix(in srgb, var(--danger) 30%, var(--rule)); border-radius: var(--radius); }
+.form-error svg { flex: none; margin-top: 3px; }
+.validation-summary-errors ul { margin: 0; padding: 0; list-style: none; }
+fieldset.field { border: 1px solid var(--rule); border-radius: var(--radius); padding: 10px 14px; margin: 0; } fieldset.field legend { padding: 0 6px; font-size: 12.5px; color: var(--muted); }
+/* سهم القائمة: المثلثان معكوسان في الاتجاه العربي */
+[dir="rtl"] .select { background-position: 7px 15px, 12px 15px; }
+.btn[aria-busy="true"] { pointer-events: none; opacity: .65; } .btn .spinner { width: 13px; height: 13px; }
+.pw { position: relative; } .pw button { position: absolute; inset-inline-end: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--muted); width: 30px; height: 30px; display: grid; place-items: center; cursor: pointer; } .pw .input { padding-inline-end: 40px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
+.filters .field { min-width: 150px; } .filters .field.q { flex: 1; min-width: 220px; } .filters .btn { height: 34px; }
+
+/* ── الروابط في مكان الأزرار: التنقل في MVC بروابط حقيقية ── */
+.tabs { flex-wrap: wrap; } .tabs svg { width: 14px; height: 14px; }
+.tabs a { padding: 9px 14px; font-size: 13.5px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+.tabs a:hover { color: var(--ink); } .tabs a.on { color: var(--ink); border-bottom-color: var(--accent); font-weight: 500; }
+.tabs .count.alert { color: var(--signal); font-weight: 600; }
+.seg a { padding: 0 12px; height: 30px; font-size: 12.5px; display: inline-flex; align-items: center; color: var(--ink-2); border-inline-start: 1px solid var(--rule); }
+.seg a:first-child { border-inline-start: 0; } .seg a.on { background: var(--ink); color: var(--paper); }
+.stage-btn.is-static { cursor: default; } .stage-no { line-height: 1; }
+.empty-state .btn { margin-top: 10px; } .empty-state .btn svg { width: 15px; height: 15px; margin: 0; color: inherit; }
+
+/* ── الجداول ── */
+.t th a { color: inherit; } .t th a:hover { color: var(--ink); }
+.t th[aria-sort] a::after { content: " ↓"; } .t th[aria-sort="ascending"] a::after { content: " ↑"; }
+.t th.num { font-family: inherit; direction: inherit; text-align: right; }
+.t td { overflow-wrap: anywhere; } .t td.num, .t td.mono:not(.wide), .t td.code { white-space: nowrap; overflow-wrap: normal; } .t td.code, .t td.mono { text-align: right; }
+.t td.actions { width: 1%; white-space: nowrap; text-align: end; } .t td .tag + .tag { margin-inline-start: 4px; }
+.t .sub { display: block; color: var(--muted); font-size: 12px; margin-top: 1px; } .t .sub.mono, .kv dd.mono { text-align: right; }
+
+/* ── التنبيه، المؤشرات، الشجرة ── */
+.note, .banner { display: flex; gap: 9px; align-items: flex-start; padding: 10px 13px; font-size: 13px; border: 1px solid var(--rule); background: var(--paper); border-radius: var(--radius); color: var(--ink-2); line-height: 1.7; }
+.note > svg, .banner > svg { flex: none; margin-top: 4px; color: var(--muted); } .note ul, .banner ul { margin: 0; padding-inline-start: 18px; } .note + .note, .banner + .banner { margin-top: 8px; }
+.note.warn, .banner.warn { background: var(--signal-soft); border-color: color-mix(in srgb, var(--signal) 32%, var(--rule)); } .note.warn > svg, .banner.warn > svg { color: var(--signal); }
+.note.bad, .banner.bad { background: var(--danger-soft); border-color: color-mix(in srgb, var(--danger) 30%, var(--rule)); } .note.bad > svg, .banner.bad > svg { color: var(--danger); }
+.note.ok, .banner.ok { background: var(--accent-soft); border-color: var(--accent-line); } .note.ok > svg, .banner.ok > svg { color: var(--accent); }
+.banner .grow { min-width: 0; } [data-errors]:empty { display: none; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+.metric .k { display: flex; justify-content: space-between; gap: 8px; } a.metric:hover { background: var(--paper); } .metric.warn .v { color: var(--signal); }
+.tree-row { height: auto; min-height: 30px; padding-block: 3px; animation: none; border: 0; background: none; width: 100%; text-align: start; }
+.tree-row .tw { border: 0; background: none; padding: 0; cursor: pointer; } .tree-row .tw svg { transition: transform var(--d-1); }
+.tree-row[aria-expanded="true"] > .tw svg { transform: rotate(-90deg); } [dir="ltr"] .tree-row > .tw svg { transform: rotate(180deg); } [dir="ltr"] .tree-row[aria-expanded="true"] > .tw svg { transform: rotate(90deg); }
+.tree-row .nm { flex: 1; min-width: 0; line-height: 1.45; } .tree-row .cnt { flex: none; } .tree-row:focus-visible { outline-offset: -2px; }
+.tree-row.tree-more { font-size: 12px; color: var(--accent); }
+.reorder { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rule); border-radius: var(--radius); } .reorder li { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-bottom: 1px solid var(--rule); background: var(--sheet); } .reorder li:last-child { border-bottom: 0; } .reorder li.drag { opacity: .4; } .reorder .grip { color: var(--faint); cursor: grab; } .reorder .acts { margin-inline-start: auto; display: flex; }
+
+/* ── النوافذ والرسائل ── */
+body.lock { overflow: hidden; }
+.modal > form { display: flex; flex-direction: column; min-height: 0; } .modal .icon-btn { width: 28px; height: 28px; }
+.toasts { pointer-events: none; } .toast { pointer-events: auto; cursor: pointer; }
+
+@media (max-width: 1024px) {
+  .when-open, .collapsed .when-open, .collapsed .when-collapsed { display: none; } .when-narrow { display: inline; }
+  /* المتصفح يرسل حالة الطي من شاشة أكبر: الدرج يظهر كاملاً دائماً */
+  .collapsed .rail-label { display: flex; } .collapsed .rail-link span, .collapsed .brand-text, .collapsed .rail-user .who { display: block; } .collapsed .rail-filter { display: block; } .collapsed .rail-foot { display: flex; } .collapsed .rail-count { display: grid; } .collapsed .rail-count-dot { display: none; }
+  .collapsed .rail-link { justify-content: flex-start; padding: 10px; } .collapsed .rail-brand { flex-direction: row; padding: 16px 14px 12px; } .collapsed .rail-collapse { margin-inline-start: auto; } .collapsed .rail-user { justify-content: flex-start; padding: 10px 14px; } .collapsed .rail-section.closed .rail-items { display: none; }
+}
+@media (max-width: 640px) { .filters .field { flex: 1 1 100%; } .stack, .sheet { min-width: 0; } }
+@media print { .toasts, .filters, .pager .btn { display: none !important; } }

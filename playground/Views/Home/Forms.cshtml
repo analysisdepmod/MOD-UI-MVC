@@ -1,0 +1,12 @@
+@model UnitForm
+@{ ViewData["Title"] = "النماذج"; }
+<div class="page">
+    <mod-page-head title="النماذج" sub="الخطأ يظهر تحت حقله، سواء أُرسل النموذج بلا إعادة تحميل أو بالطريقة العادية" />
+    <div class="grid-2">
+        <section class="sheet"><div class="sheet-head"><h2>بلا إعادة تحميل</h2></div>
+            <form class="sheet-body stack" id="ajax" asp-action="Save" data-ajax novalidate><div data-errors></div><partial name="_Fields" model="new UnitForm()" /><div><button class="btn btn-primary">حفظ</button></div></form></section>
+        <section class="sheet"><div class="sheet-head"><h2>إرسال عادي</h2></div>
+            <form class="sheet-body stack" id="plain" method="post" asp-action="Forms" novalidate><partial name="_Fields" model="Model" /><div><button class="btn btn-primary">حفظ</button></div></form></section>
+    </div>
+    <pre class="mono ltr small muted">&lt;mod-field label="اسم الوحدة" required="true"&gt;&lt;input asp-for="Name"&gt;&lt;/mod-field&gt;</pre>
+</div>

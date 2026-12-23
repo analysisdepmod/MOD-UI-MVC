@@ -1,0 +1,20 @@
+@model List<(int No, string Name, bool Active)>
+@{ ViewData["Title"] = "البيانات"; }
+<div class="page">
+    <mod-page-head title="البيانات" sub="الجداول والترقيم والمقارنة والخط الزمني والمراحل" />
+    <div class="stack">
+        <mod-stage-stepper current="review" stages='new ModStage[] { new("draft", "تحضير", "مدخل البيانات"), new("review", "مراجعة", Count: 4), new("approve", "اعتماد", Url: "~/Home/Data?tab=off"), new("apply", "تطبيق", State: ModStageState.Blocked) }' />
+        <section class="sheet"><form class="filters"><div class="field q"><label for="q">بحث</label><input class="input" id="q" name="q" value="@Context.Request.Query["q"]"></div><button class="btn">بحث</button></form>
+            <div class="table-wrap"><table class="t"><thead><tr><th>الرقم</th><th>الاسم</th><th>الحالة</th></tr></thead><tbody>
+                @foreach (var u in Model) {<tr data-href="@Url.Action("Data", new { q = u.No })"><td class="code">@u.No</td><td>@u.Name</td><td><mod-tag tone="@(u.Active ? "ok" : "bad")">@(u.Active ? "فعالة" : "ملغاة")</mod-tag></td></tr>}
+            </tbody></table></div>@if (Model.Count == 0) {<mod-empty title="لا توجد نتيجة" icon="search" />}<mod-pager model="ViewBag.Pager" /></section>
+        <section class="sheet"><div class="sheet-body"><mod-tabs id-base="unit" label="بيانات الوحدة" hash="true">
+            <mod-tab key="diff" label="المقارنة" icon="git-compare-arrows" count="2"><mod-diff-table lines='new ModDiffLine[] { new("الاسم", "فوج 1", "فوج الأول"), new("النوع", "فوج", "فوج"), new("الارتباط", null, "لواء أ") }' /><mod-diff-table only-changed="true" lines='new ModDiffLine[] { new("النوع", "فوج", "فوج") }' /></mod-tab>
+            <mod-tab key="history" label="التاريخ"><mod-timeline>
+                <mod-timeline-item state="current" range="2024/01/01 – الآن"><mod-timeline-badges><mod-tag tone="ok">الحالية</mod-tag></mod-timeline-badges><mod-timeline-actions><button type="button" class="btn btn-sm">تعديل</button></mod-timeline-actions>لواء تجريبي</mod-timeline-item>
+                <mod-timeline-item range="2020/01/01 – 2023/12/31">فوج تجريبي</mod-timeline-item></mod-timeline></mod-tab>
+            <mod-tab key="lazy" label="عند الفتح" load="~/Home/Lazy" /><mod-tab key="secret" label="مخفي" show="false">سر</mod-tab>
+        </mod-tabs></div></section>
+        <section class="sheet"><div class="sheet-body"><mod-tabs value="@ViewBag.Tab" label="تصفية"><mod-tab key="all" label="الكل" href="~/Home/Data"><p>كل الوحدات</p></mod-tab><mod-tab key="off" label="الملغاة" count="25" alert="true" href="~/Home/Data?tab=off"><p>الوحدات الملغاة</p></mod-tab></mod-tabs></div></section>
+    </div>
+</div>

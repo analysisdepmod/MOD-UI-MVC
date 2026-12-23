@@ -1,0 +1,23 @@
+@{ ViewData["Title"] = "الأساسيات"; }
+<div class="page">
+    <mod-page-head title="الأساسيات" sub="الأزرار والأوسمة والمؤشرات وحالات الصفحة" crumbs='new[] { new ModCrumb("المعرض", "~/"), new ModCrumb("الأساسيات") }'>
+        <a class="btn" href="~/Home/Data"><mod-icon name="table-2" />البيانات</a><button type="button" class="btn btn-primary"><mod-icon name="plus" />جديد</button>
+    </mod-page-head>
+    <div class="stack">
+        <section class="sheet"><div class="sheet-head"><h2>الأزرار والأوسمة</h2></div><div class="sheet-body stack">
+            <div class="row wrap"><button type="button" class="btn">عادي</button><button type="button" class="btn btn-primary">أساسي</button><button type="button" class="btn btn-danger">خطر</button><button type="button" class="btn btn-signal">تنبيه</button><button type="button" class="btn btn-ghost">خفيف</button><button type="button" class="btn btn-sm">صغير</button><button type="button" class="btn" disabled>معطل</button></div>
+            <div class="row wrap"><mod-tag tone="ok">فعال</mod-tag><mod-tag tone="warn">معلق</mod-tag><mod-tag tone="bad">ملغى</mod-tag><mod-tag tone="info">منقول</mod-tag><mod-tag tone="dim">مسودة</mod-tag><mod-tag tone="solid">نهائي</mod-tag><mod-tag plain="true">بلا مربع</mod-tag></div>
+            <pre class="mono ltr small muted">&lt;mod-tag tone="ok"&gt;فعال&lt;/mod-tag&gt;</pre>
+        </div></section>
+        <mod-metrics><mod-metric label="الوحدات" value="1,284" sub="فعالة" /><mod-metric label="تحتاج مراجعة" value="7" tone="warn" icon="triangle-alert" href="~/Home/Data" /><mod-metric label="أخطاء" value="2" tone="alert" /></mod-metrics>
+        <mod-metrics cols="2"><mod-metric label="بعمودين">@ModFormat.Num(98765)</mod-metric><mod-metric label="الحجم" value="@ModFormat.Bytes(2400000)" /></mod-metrics>
+        <mod-banner>معلومة لا تمنع العمل.</mod-banner><mod-banner tone="warn">تحذير.</mod-banner><mod-banner tone="bad">خطأ.</mod-banner><mod-banner tone="ok">تم.</mod-banner>
+        <mod-error-block message="@("تعذر الحفظ\nالاسم مكرر")" /><mod-error-block message="@null" />
+        <section class="sheet"><div class="sheet-head"><h2>النسبة والسر والصورة</h2></div><div class="sheet-body stack"><mod-meter value="92" /><mod-meter value="60" /><mod-meter value="20" /><mod-secret-box value="demo-value-1234" />
+            <div class="row"><mod-avatar name="وحدة تجريبية" size="40" /><mod-avatar name="صورة مفقودة" src="~/no-photo.jpg" size="40" /><mod-brand-mark size="40" /><mod-live status="Live" /><mod-live status="Connecting" /><mod-live status="Offline" /></div></div></section>
+        <div class="grid-2"><section class="sheet"><mod-empty title="لا توجد وحدات" icon="shield">أضف أول وحدة.<div><button type="button" class="btn">إضافة</button></div></mod-empty></section><section class="sheet"><mod-loading label="جارٍ التحميل" /></section></div>
+        <section class="sheet"><mod-loading load="~/Home/Broken" /></section>
+        <mod-crash incident="GAL-1A2B3C4D" retry-url="~/" />
+        <mod-crash title="بلا رقم حادثة" incident="@(null as string)" /><mod-metric label="بلا شرح" value="1" sub="@(null as string)" href="@(null as string)" />
+    </div>
+</div>

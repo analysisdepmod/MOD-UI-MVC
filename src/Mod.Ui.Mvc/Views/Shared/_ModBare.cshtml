@@ -1,0 +1,15 @@
+@* قالب بلا هيكل: الدخول وصفحات الخطأ والطباعة. *@
+@inject IOptions<ModUiOptions> Ui
+@{ var o = Ui.Value; var theme = ModAssets.Theme(Context, o); }
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="@(theme == "system" ? "light" : theme)" data-density="@o.Density">
+<head>
+    <partial name="_ModHead" model="(ModShell?)null" />
+    @await RenderSectionAsync("Head", false)
+</head>
+<body>
+@RenderBody()
+<partial name="_ModToasts" />
+@await RenderSectionAsync("Scripts", false)
+</body>
+</html>

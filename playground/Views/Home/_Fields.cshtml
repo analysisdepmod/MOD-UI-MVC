@@ -1,0 +1,9 @@
+@model UnitForm
+<div class="form-grid">
+    <mod-field label="اسم الوحدة" required="true" hint="كما في الأمر الإداري"><input asp-for="Name"></mod-field>
+    <mod-field label="الرقم"><input asp-for="Number" class="mono"></mod-field>
+    <mod-field label="النوع"><select asp-for="Kind"><option>فوج</option><option>لواء</option></select></mod-field>
+    <mod-field label="الارتباط الأعلى" required="true"><mod-picker name="Parent" src="~/Home/Search" value="@Model.Parent" text="@Model.Parent" /></mod-field>
+    <mod-field label="ملاحظات" class="span-2"><textarea asp-for="Notes"></textarea></mod-field>
+    <label class="check"><input asp-for="Active"> فعالة</label>
+</div>

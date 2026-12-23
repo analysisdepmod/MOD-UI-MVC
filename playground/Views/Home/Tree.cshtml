@@ -1,0 +1,9 @@
+@{ ViewData["Title"] = "الشجرة"; }
+<div class="page">
+    <mod-page-head title="الشجرة" sub="الأسهم للتنقل، والسهم الأيسر يفتح الفرع، وEnter للاختيار" />
+    <div class="grid-2">
+        <section class="sheet"><div class="sheet-head"><h2>من الصفحة</h2></div><div class="sheet-body"><mod-org-tree id="static" nodes="Demo.Tree" selected="4" open-levels="-1" /></div></section>
+        <section class="sheet"><div class="sheet-head"><h2>تحميل عند الفتح</h2></div><div class="sheet-body" style="max-height:420px;overflow:auto"><mod-org-tree id="remote" children-url="~/Home/Children?id={id}" card-url="~/Home/Card/{id}" into="#card" open-levels="0" /></div></section>
+    </div>
+    <section class="sheet" id="card" style="margin-top:16px"><mod-empty title="اختر وحدة من الشجرة" icon="mouse-pointer-click" /></section>
+</div>

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <RootNamespace>Mod.Ui</RootNamespace>
+    <!-- الاسم جزء من مسار الملفات الثابتة (_content/Mod.Ui.Mvc) فلا يُغيّر -->
+    <PackageId>Mod.Ui.Mvc</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>MOD</Authors>
+    <Description>MOD-UI لأنظمة ASP.NET Core MVC وRazor: نفس تصميم ومكونات مكتبة @mod/ui</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageOutputPath>..\..\releases</PackageOutputPath>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <EmbeddedResource Include="Assets\icons.txt" LogicalName="mod-icons" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\CHANGELOG.md;..\..\docs\GUIDE.md" Pack="true" PackagePath="docs\" />
+  </ItemGroup>
+
+</Project>

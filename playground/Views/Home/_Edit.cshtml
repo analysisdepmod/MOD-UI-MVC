@@ -1,0 +1,7 @@
+@model int
+<form asp-action="Save" data-ajax novalidate>
+    <mod-modal title="تعديل الوحدة" code="@Model.ToString()" wide="true">
+        <partial name="_Fields" model="new UnitForm()" />
+        <mod-modal-foot><button type="button" class="btn" data-close>رجوع</button><button class="btn btn-primary">حفظ</button></mod-modal-foot>
+    </mod-modal>
+</form>

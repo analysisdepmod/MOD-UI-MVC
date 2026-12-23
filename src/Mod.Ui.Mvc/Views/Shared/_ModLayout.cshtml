@@ -1,0 +1,138 @@
+@* الهيكل العام: قائمة جانبية وشريط علوي والمحتوى. كل البيانات من IModShellProvider الذي يكتبه النظام.
+   الأقسام الاختيارية: Head، TopbarCenter (بجانب البحث)، Banner (شريط فوق المحتوى)، Scripts. *@
+@inject IOptions<ModUiOptions> Ui
+@inject IModShellProvider Provider
+@{
+    var o = Ui.Value;
+    var s = await Provider.BuildAsync(Context);
+    var active = s.Active(Context.Request.Path);
+    var theme = ModAssets.Theme(Context, o);
+    var collapsed = Context.Request.Cookies[o.StoragePrefix + ".rail"] == "1";
+    var closed = (Context.Request.Cookies[o.StoragePrefix + ".railclosed"] ?? "").Split('.');
+    var groups = s.Nav.Where(g => g.Items.Any(i => i.Show)).ToList();
+    string U(string url) => ModAssets.Resolve(Context, url);
+}
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="@(theme == "system" ? "light" : theme)" data-density="@o.Density">
+<head>
+    <partial name="_ModHead" model="s" />
+    @await RenderSectionAsync("Head", false)
+</head>
+<body>
+<a href="#main-content" class="skip-link">تخطَّ إلى المحتوى</a>
+<div class="shell @(collapsed ? "collapsed" : "")" id="shell">
+    <aside class="rail" aria-label="القائمة الرئيسية">
+        <div class="rail-brand">
+            <mod-brand-mark brand="s.Brand" />
+            <div class="brand-text"><b>@s.Brand.Title</b>@if (s.Brand.Subtitle != null) {<span>@s.Brand.Subtitle</span>}</div>
+            <button class="rail-collapse" type="button" data-rail aria-label="طي القائمة أو توسيعها" title="طي القائمة أو توسيعها"><mod-icon name="panel-right-close" class="when-open" /><mod-icon name="panel-right-open" class="when-collapsed" /><mod-icon name="x" class="when-narrow" /></button>
+        </div>
+        <div class="rail-filter"><input type="search" placeholder="ابحث في القائمة…" aria-label="ابحث في القائمة" id="rail-filter" autocomplete="off"><mod-icon name="search" /></div>
+        <nav class="rail-scroll">
+            <div class="rail-empty" hidden>لا توجد نتيجة</div>
+            @foreach (var g in groups)
+            {
+                var shut = closed.Contains(g.Key);
+                <div class="rail-section @(shut ? "closed" : "")" data-key="@g.Key">
+                    <button class="rail-label" type="button" aria-expanded="@(shut ? "false" : "true")">@g.Label<mod-icon name="chevron-down" /></button>
+                    <div class="rail-items">
+                        @foreach (var i in g.Items.Where(i => i.Show))
+                        {
+                            <a class="rail-link @(i == active ? "active" : "")" href="@U(i.Url)" title="@i.Label" data-keywords="@i.Keywords" aria-current="@(i == active ? "page" : null)"><mod-icon name="@i.Icon" /><span>@i.Label</span>@if (i.Count > 0) {<em class="rail-count">@(i.Count > 999 ? "999+" : i.Count)</em><i class="rail-count-dot"></i>}</a>
+                        }
+                    </div>
+                </div>
+            }
+        </nav>
+        @if (s.User is { } me)
+        {
+            <a href="@U(me.Url ?? "#")" class="rail-user" title="حسابي"><mod-avatar name="@me.Name" src="@me.PhotoUrl" size="32" /><span class="who"><b>@me.Name</b><span>@me.Subtitle</span></span></a>
+        }
+        @if (s.FootText != null || s.FootVersion != null) {<div class="rail-foot"><span>@s.FootText</span>@if (s.FootVersion != null) {<span class="mono">@s.FootVersion</span>}</div>}
+    </aside>
+    <div class="main">
+        <header class="topbar">
+            <button class="icon-btn" type="button" data-rail aria-label="القائمة"><mod-icon name="panel-right-close" class="when-open" /><mod-icon name="panel-right-open" class="when-collapsed" /><mod-icon name="menu" class="when-narrow" /></button>
+            @if (s.Palette is { } pal) {<button class="omnibox" type="button" data-palette aria-label="البحث السريع"><mod-icon name="search" /><span>@pal.OmniboxText</span><kbd>Ctrl K</kbd></button>}
+            @await RenderSectionAsync("TopbarCenter", false)
+            <div class="topbar-actions">
+                @if (s.Live is { } live) {<mod-live status="@live" />}
+                @if (o.AllowDarkMode) {<button class="icon-btn" type="button" data-theme-toggle aria-label="الوضع الليلي" title="الوضع الليلي"><mod-icon name="moon" class="when-light" /><mod-icon name="sun" class="when-dark" /></button>}
+                @if (s.Help != null) {<button class="icon-btn" type="button" data-help aria-label="المساعدة والاختصارات" title="المساعدة (?)"><mod-icon name="circle-help" /></button>}
+                @if (s.Notifications is { } note)
+                {
+                    <div class="menu"><button class="icon-btn" type="button" data-menu data-notes aria-label="التنبيهات" aria-expanded="false"><mod-icon name="bell" /><span class="dot" hidden="@(note.Unread == 0)">@(note.Unread > 99 ? "99+" : note.Unread)</span></button>
+                        <div class="popover" data-width="360" hidden>
+                            <div class="between notes-head"><b class="small">التنبيهات</b>@if (note.ReadAllUrl != null) {<button type="button" class="link small" data-notes-read>تعليم الكل كمقروء</button>}</div>
+                            <div class="notes-list"></div>
+                            @if (note.ViewAllUrl != null) {<div class="menu-sep"></div><a class="menu-item small" style="justify-content:center" href="@U(note.ViewAllUrl)">عرض كل التنبيهات</a>}
+                        </div></div>
+                }
+                @if (s.User is { } u && s.UserMenu.Count > 0)
+                {
+                    <div class="menu">
+                        <button class="userchip" type="button" data-menu aria-haspopup="menu" aria-expanded="false"><mod-avatar name="@u.Name" src="@u.PhotoUrl" /><span class="who"><b>@u.Name</b><span>@u.Subtitle</span></span></button>
+                        <div class="popover" role="menu" data-width="260" hidden>
+                            @if (s.UserMenuHeader != null) {<div class="menu-head">@s.UserMenuHeader</div>}
+                            @foreach (var a in s.UserMenu)
+                            {
+                                if (a.SeparatorBefore) {<mod-menu-sep />}
+                                if (a.Post) {<form method="post" action="@U(a.Url)" asp-antiforgery="true"><button class="menu-item" role="menuitem" type="submit"><mod-icon name="@(a.Icon ?? "dot")" />@a.Label</button></form>}
+                                else {<a class="menu-item" role="menuitem" href="@U(a.Url)"><mod-icon name="@(a.Icon ?? "dot")" />@a.Label</a>}
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </header>
+        @await RenderSectionAsync("Banner", false)
+        <main id="main-content" tabindex="-1">@RenderBody()</main>
+    </div>
+</div>
+@if (s.Help is { } help)
+{
+    <template id="mod-help">
+        <mod-modal title="@help.Title" wide="true">
+            <mod-tabs id-base="help" label="المساعدة">
+                <mod-tab key="guide" label="دليل الاستخدام" icon="book-open">
+                    <div class="stack" style="gap:14px">
+                        @foreach (var g in help.Guide) {<div><b>@g.Title</b><p class="small muted" style="margin-top:4px">@g.Body</p></div>}
+                        @if (help.Links.Count > 0) {<div class="row small wrap help-links">@foreach (var l in help.Links) {<a class="link" href="@U(l.Url)" target="_blank" rel="noreferrer">@l.Label</a>}</div>}
+                    </div>
+                </mod-tab>
+                <mod-tab key="keys" label="الاختصارات" icon="keyboard">
+                    <table class="t compact"><tbody>
+                        @if (s.Palette != null) {<tr><td style="width:140px"><kbd>Ctrl K</kbd> <kbd>/</kbd></td><td>البحث السريع</td></tr>}
+                        <tr><td style="width:140px"><kbd>?</kbd></td><td>المساعدة</td></tr>
+                        @foreach (var g in s.Hotkeys?.Goto ?? new Dictionary<string, string>())
+                        {
+                            var name = groups.SelectMany(x => x.Items).FirstOrDefault(i => i.Show && i.Url == g.Value)?.Label;
+                            if (name != null) {<tr><td><kbd>G</kbd> <kbd>@g.Key.ToUpperInvariant()</kbd></td><td>الانتقال إلى @name</td></tr>}
+                        }
+                        @if (s.Hotkeys?.NewUrl != null) {<tr><td><kbd>N</kbd></td><td>إضافة جديد</td></tr>}
+                        @foreach (var k in help.Shortcuts) {<tr><td><kbd>@k.Keys</kbd></td><td>@k.Label</td></tr>}
+                        <tr><td><kbd>Esc</kbd></td><td>إغلاق النافذة أو القائمة المفتوحة</td></tr>
+                    </tbody></table>
+                </mod-tab>
+            </mod-tabs>
+            <mod-modal-foot>@if (s.Tour != null) {<button type="button" class="btn btn-ghost" data-tour><mod-icon name="sparkles" />جولة تعريفية</button>}<button type="button" class="btn" data-close>إغلاق</button></mod-modal-foot>
+        </mod-modal>
+    </template>
+}
+@if (s.Tour is { } tour)
+{
+    <template id="mod-tour">
+        <mod-modal title="1 / @tour.Steps.Length">
+            @for (var i = 0; i < tour.Steps.Length; i++)
+            {
+                <div class="onboard" data-step hidden="@(i > 0)"><div class="onboard-icon"><mod-icon name="@tour.Steps[i].Icon" size="30" /></div><h2>@tour.Steps[i].Title</h2><p class="muted">@tour.Steps[i].Body</p>
+                    <div class="onboard-dots">@for (var k = 0; k < tour.Steps.Length; k++) {<span class="@(k == i ? "on" : "")"></span>}</div></div>
+            }
+            <mod-modal-foot><button type="button" class="btn btn-ghost" data-close>تخطي</button><button type="button" class="btn" data-tour-back hidden>السابق</button><button type="button" class="btn btn-primary" data-tour-next>@(tour.Steps.Length > 1 ? "التالي" : "ابدأ العمل")</button></mod-modal-foot>
+        </mod-modal>
+    </template>
+}
+<partial name="_ModToasts" />
+@await RenderSectionAsync("Scripts", false)
+</body>
+</html>

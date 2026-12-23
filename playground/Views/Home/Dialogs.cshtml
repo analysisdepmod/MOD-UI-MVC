@@ -1,0 +1,15 @@
+@{ ViewData["Title"] = "النوافذ والقوائم"; }
+<div class="page">
+    <mod-page-head title="النوافذ والقوائم" kicker="تفاعل" />
+    <div class="row wrap">
+        <button type="button" class="btn" data-modal="@Url.Action("Edit", new { id = 7 })" id="remote">نافذة من الخادم</button>
+        <button type="button" class="btn" data-modal="#local" id="inline">نافذة من الصفحة</button>
+        <mod-action id="close-ok" action="~/Home/Close" label="إغلاق الوحدة" icon="ban" tone="danger" title="إغلاق الوحدة" confirm="لن تظهر الوحدة في القوائم بعد الإغلاق." require-comment="true" />
+        <mod-action id="close-bad" action="~/Home/CloseFails" label="إغلاق مرفوض" title="إغلاق" confirm="سيرفض الخادم هذا الطلب." />
+        <mod-menu label="عمليات" icon="ellipsis-vertical"><mod-menu-item href="~/Home/Data" icon="table-2">فتح البيانات</mod-menu-item><mod-menu-item modal="#local" icon="pencil" hint="دون مغادرة الصفحة">تعديل</mod-menu-item><mod-menu-sep /><mod-menu-item post="~/Home/CloseFails" icon="trash-2" danger="true" confirm="حذف؟">حذف</mod-menu-item></mod-menu>
+        <mod-export-menu pdf-url="~/Home/Pdf" excel-url="~/Home/Excel" /><mod-export-menu excel-url="~/Home/Excel" label="Excel" /><mod-export-menu pdf-url="~/Home/Pdf" compact="true" />
+        <form method="post" asp-action="Toasts"><button class="btn">رسائل بعد التوجيه</button></form>
+    </div>
+    <pre class="mono ltr small muted">&lt;mod-action action="~/Units/Close/5" label="إغلاق" tone="danger" confirm="…" require-comment="true" /&gt;</pre>
+    <template id="local"><mod-modal title="نافذة من الصفحة" code="42"><p>محتوى النافذة مكتوب داخل وسم template.</p><mod-modal-foot><button type="button" class="btn" data-close>إغلاق</button></mod-modal-foot></mod-modal></template>
+</div>
