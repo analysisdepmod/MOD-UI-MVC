@@ -532,6 +532,29 @@
 
   let ready = false;
   $$('[data-toast]').forEach(arm);
+  /* ── الرجوع ──
+     صفحات هذا التبويب بالترتيب. الصفحة تُعرف بمسارها، فتغيير التصفية يحدّث عنوانها ولا يُعد صفحة جديدة. */
+  const backBtn = $('[data-back]');
+  if (backBtn) {
+    const path = u => new URL(u, location.href).pathname.replace(/(\/index)?\/?$/i, '').toLowerCase();
+    const read = () => { try { return JSON.parse(sessionStorage.getItem(key('trail'))) || []; } catch { return []; } };
+    const save = t => { try { sessionStorage.setItem(key('trail'), JSON.stringify(t.slice(-40))); } catch { /* */ } };
+    const track = back => {
+      const t = read(), here = path(location.href);
+      if (back && t.length > 1 && path(t[t.length - 2]) === here) t.pop();
+      if (t.length && path(t[t.length - 1]) === here) t[t.length - 1] = location.href; else t.push(location.href);
+      save(t); backBtn.hidden = t.length < 2;
+      if (t.length > 1) backBtn.href = t[t.length - 2];
+    };
+    // العنوان يتغير داخل الصفحة أحياناً (الشجرة مثلاً)، فيُحفظ آخره عند المغادرة
+    addEventListener('pagehide', () => { const t = read(); if (t.length && path(t[t.length - 1]) === path(location.href)) { t[t.length - 1] = location.href; save(t); } });
+    addEventListener('pageshow', e => { if (e.persisted) track(true); });
+    backBtn.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; try { sessionStorage.setItem(key('back'), '1'); } catch { /* */ } });
+    let went = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    try { went = went || sessionStorage.getItem(key('back')) === '1'; sessionStorage.removeItem(key('back')); } catch { /* */ }
+    track(went);
+  } else if ($('input[type="password"]')) { try { sessionStorage.removeItem(key('trail')); } catch { /* */ } } // دخول مستخدم آخر يبدأ من جديد
+
   try { const t = sessionStorage.getItem(key('toast')); if (t) { sessionStorage.removeItem(key('toast')); toast(t); } } catch { /* */ }
   // بعد سكربتات النظام (defer) حتى تكون المحوّلات والإضافات مسجلة
   const start = () => { ready = true; init(document); if (cfg.tour && $('#mod-tour') && store.get('tour') !== cfg.tour) tour(); if (cfg.notifications?.poll) setInterval(() => { if (!document.hidden) readNotes().catch(() => {}); }, cfg.notifications.poll * 1000); };

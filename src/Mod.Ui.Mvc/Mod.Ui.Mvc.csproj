@@ -8,7 +8,7 @@
     <RootNamespace>Mod.Ui</RootNamespace>
     <!-- الاسم جزء من مسار الملفات الثابتة (_content/Mod.Ui.Mvc) فلا يُغيّر -->
     <PackageId>Mod.Ui.Mvc</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Authors>MOD</Authors>
     <Description>MOD-UI لأنظمة ASP.NET Core MVC وRazor: نفس تصميم ومكونات مكتبة @mod/ui</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>

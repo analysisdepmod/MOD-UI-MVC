@@ -53,6 +53,7 @@
     <div class="main">
         <header class="topbar">
             <button class="icon-btn" type="button" data-rail aria-label="القائمة"><mod-icon name="panel-right-close" class="when-open" /><mod-icon name="panel-right-open" class="when-collapsed" /><mod-icon name="menu" class="when-narrow" /></button>
+            <a class="btn btn-ghost btn-sm back" href="@U("~/")" data-back title="رجوع إلى الصفحة السابقة"><mod-icon name="arrow-right" /><span>رجوع</span></a>
             @if (s.Palette is { } pal) {<button class="omnibox" type="button" data-palette aria-label="البحث السريع"><mod-icon name="search" /><span>@pal.OmniboxText</span><kbd>Ctrl K</kbd></button>}
             @await RenderSectionAsync("TopbarCenter", false)
             <div class="topbar-actions">

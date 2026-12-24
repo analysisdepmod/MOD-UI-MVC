@@ -28,7 +28,7 @@
 وأضف السطر إلى مشروع الويب:
 
 ```xml
-<PackageReference Include="Mod.Ui.Mvc" Version="1.0.0" />
+<PackageReference Include="Mod.Ui.Mvc" Version="1.1.0" />
 ```
 
 ثم من مجلد `MOD-UI-MVC` انسخ الحزمة إلى النظام:
@@ -131,6 +131,8 @@ public sealed class AppShell : IModShellProvider
 | `FootText` و`FootVersion` | أسفل القائمة |
 
 **القوالب:** `_ModLayout` للصفحات، و`_ModBare` لصفحة الدخول وما يشبهها (تصميم المكتبة بلا قوائم).
+
+**زر الرجوع** يظهر في الشريط العلوي تلقائياً بعد أول انتقال، ويرجع إلى الصفحة السابقة بفلاترها كما كانت.
 
 **أقسام اختيارية** في `_ModLayout`: ‏`Head`، و`TopbarCenter` وسط الشريط العلوي، و`Banner` تحته، و`Scripts`. إن احتاج النظام إضافة ثابتة، فاعمل `_Layout.cshtml` فيه السطر `Layout = "_ModLayout"` ثم الأقسام المطلوبة.
 

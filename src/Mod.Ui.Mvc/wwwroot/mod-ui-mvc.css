@@ -79,6 +79,9 @@ fieldset.field { border: 1px solid var(--rule); border-radius: var(--radius); pa
 .tree-row.tree-more { font-size: 12px; color: var(--accent); }
 .reorder { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rule); border-radius: var(--radius); } .reorder li { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-bottom: 1px solid var(--rule); background: var(--sheet); } .reorder li:last-child { border-bottom: 0; } .reorder li.drag { opacity: .4; } .reorder .grip { color: var(--faint); cursor: grab; } .reorder .acts { margin-inline-start: auto; display: flex; }
 
+.topbar .back { flex: none; } .topbar .back[hidden] { display: none; }
+@media (max-width: 640px) { .topbar .back { width: 38px; height: 38px; padding: 0; justify-content: center; } .topbar .back span { display: none; } }
+
 /* ── النوافذ والرسائل ── */
 body.lock { overflow: hidden; }
 .modal > form { display: flex; flex-direction: column; min-height: 0; } .modal .icon-btn { width: 28px; height: 28px; }
